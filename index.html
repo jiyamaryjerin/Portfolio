@@ -189,7 +189,8 @@
           <a class="link-bar" href="https://ieeexplore.ieee.org/document/11108461" target="_blank" rel="noopener noreferrer">https://ieeexplore.ieee.org/document/11108461</a>
         </li>
         <li class="timeline__item" data-reveal>
-          <p>Research paper titled ‘Educational Content Creation Through AI Based Multi-Video Summarization and Video Generation’ presented at 4th International Conference on Intelligent Cyber Physical Systems and Internet of Things (ICoICI 2026)</p>
+          <p>Research paper titled ‘Educational Content Creation Through AI Based Multi-Video Summarization and Video Generation’ published in IEEE Xplore. This paper was also presented at 4th International Conference on Intelligent Cyber Physical Systems and Internet of Things (ICoICI 2026)</p>
+          <a class="link-bar" href="https://ieeexplore.ieee.org/document/11723704" target="_blank" rel="noopener noreferrer">https://ieeexplore.ieee.org/document/11108461</a>
         </li>
         <li class="timeline__item" data-reveal>
           <p>Project ‘IOT enabled Plant Health Monitoring System’ selected for a grant of 1 Lakh Rupees under KAPILA (Kalam Programme for IP Literacy and Awareness Programme) organized by the Ministry of Education, Government of India.</p>
@@ -350,20 +351,15 @@
 </footer>
 
 <!-- ================= CHAT WIDGET ================= -->
-<div class="chatbot" data-chatbot>
-  <button class="chatbot__toggle" type="button" data-chatbot-toggle aria-expanded="false" aria-controls="chatbot-panel">
-    <svg class="chatbot__icon chatbot__icon--open" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H10l-4.2 3.5c-.5.4-1.3.1-1.3-.6V16h-.5A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
-      <circle cx="8.5" cy="9.5" r="1" fill="currentColor"/>
-      <circle cx="12" cy="9.5" r="1" fill="currentColor"/>
-      <circle cx="15.5" cy="9.5" r="1" fill="currentColor"/>
-    </svg>
-    <svg class="chatbot__icon chatbot__icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-    </svg>
-    <span class="chatbot__badge" data-chatbot-badge aria-hidden="true">1</span>
-    <span class="sr-only">Open chat about this portfolio</span>
-  </button>
+ <div class="chatbot" data-chatbot>
+  <div class="chatbot__teaser" data-chatbot-teaser>
+    <button class="chatbot__teaser-close" type="button" data-chatbot-teaser-close aria-label="Dismiss message">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <button class="chatbot__teaser-body" type="button" data-chatbot-teaser-open>
+      <p class="chatbot__teaser-text" data-chatbot-teaser-text>Hi, I'm Jiya's portfolio assistant. Ask me anything about her.</p>
+    </button>
+  </div>
 
   <section class="chatbot__panel" id="chatbot-panel" data-chatbot-panel aria-label="Portfolio assistant" hidden>
     <header class="chatbot__header">
@@ -388,6 +384,19 @@
       </button>
     </form>
   </section>
+
+  <button class="chatbot__toggle" type="button" data-chatbot-toggle aria-expanded="false" aria-controls="chatbot-panel">
+    <svg class="chatbot__icon chatbot__icon--open" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v8A2.5 2.5 0 0 1 17.5 16H10l-4.2 3.5c-.5.4-1.3.1-1.3-.6V16h-.5A2.5 2.5 0 0 1 4 13.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="8.5" cy="9.5" r="1" fill="currentColor"/>
+      <circle cx="12" cy="9.5" r="1" fill="currentColor"/>
+      <circle cx="15.5" cy="9.5" r="1" fill="currentColor"/>
+    </svg>
+    <svg class="chatbot__icon chatbot__icon--close" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M5 5l14 14M19 5 5 19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+    <span class="sr-only">Open chat about this portfolio</span>
+  </button>
 </div>
 
 <script src="script.js"></script>

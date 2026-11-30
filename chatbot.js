@@ -9,6 +9,7 @@
   "use strict";
 
   var NAME = "Jiya";
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   /* ---------------------------------------------------------
      Knowledge base
@@ -22,8 +23,8 @@
     {
       id: "role",
       keywords: [
-        "who is jiya",
-        "about jiya",
+        "who is",
+        "about",
         "about her",
         "role",
         "job title",
@@ -520,6 +521,12 @@
   var FALLBACK =
     "You can reach out to Jiya for more details. Her contact details are at the bottom of the page.";
 
+  var GREETING =
+    "Hi, I'm " + NAME + "'s portfolio assistant. Ask me anything about her education, experience, skills, achievements or projects.";
+
+  var TEASER_DELAY = 2200;
+  var STORAGE_KEY = "portfolioChatbotTeaserSeen";
+
   var SUGGESTED_CHIPS = [
     { label: "Skills", q: "What are her technical skills?" },
     { label: "Projects", q: "Tell me about her projects" },
@@ -541,8 +548,13 @@
     var chips = root.querySelector("[data-chatbot-chips]");
     var form = root.querySelector("[data-chatbot-form]");
     var input = root.querySelector("[data-chatbot-input]");
+    var teaser = root.querySelector("[data-chatbot-teaser]");
+    var teaserText = root.querySelector("[data-chatbot-teaser-text]");
+    var teaserOpenBtn = root.querySelector("[data-chatbot-teaser-open]");
+    var teaserCloseBtn = root.querySelector("[data-chatbot-teaser-close]");
 
     // Stop safely if the expected chatbot markup is incomplete.
+        // Stop safely if the expected chatbot markup is incomplete.
     if (
       !toggle ||
       !closeBtn ||
@@ -550,13 +562,17 @@
       !messages ||
       !chips ||
       !form ||
-      !input
+      !input ||
+      !teaser ||
+      !teaserText ||
+      !teaserOpenBtn ||
+      !teaserCloseBtn
     ) {
       return;
     }
 
     var opened = false;
-    var welcomeTimer = null;
+    var teaserTimer = null;
 
     function addMessage(text, from) {
       var bubble = document.createElement("p");
@@ -626,40 +642,30 @@
       });
     }
 
+        function seedGreeting(delay) {
+      if (messages.children.length) return;
+      window.setTimeout(function () {
+        addMessage(GREETING, "bot");
+        buildChips();
+      }, delay);
+    }
+
     function openPanel() {
       opened = true;
-
       root.setAttribute("data-open", "true");
       root.setAttribute("data-seen", "true");
       toggle.setAttribute("aria-expanded", "true");
-
       panel.hidden = false;
-
       window.requestAnimationFrame(function () {
         panel.setAttribute("data-visible", "true");
       });
 
-      if (!messages.children.length && !welcomeTimer) {
-        welcomeTimer = window.setTimeout(function () {
-          welcomeTimer = null;
-
-          // Avoid adding the welcome message if the panel was closed.
-          if (!opened || messages.children.length) return;
-
-          addMessage(
-            "Hi, I'm " +
-              NAME +
-              "'s portfolio assistant. Ask me anything about her education, experience, skills, achievements or projects.",
-            "bot"
-          );
-
-          buildChips();
-        }, 150);
-      }
+      seedGreeting(200);
+      hideTeaser();
 
       window.setTimeout(function () {
-        if (opened) input.focus();
-      }, 200);
+        input.focus();
+      }, 250);
     }
 
     function closePanel() {
@@ -669,9 +675,9 @@
       toggle.setAttribute("aria-expanded", "false");
       panel.setAttribute("data-visible", "false");
 
-      if (welcomeTimer) {
-        window.clearTimeout(welcomeTimer);
-        welcomeTimer = null;
+      if (teaserTimer) {
+        window.clearTimeout(teaserTimer);
+        teaserTimer = null;
       }
 
       window.setTimeout(function () {
@@ -679,7 +685,46 @@
       }, 300);
     }
 
-    toggle.addEventListener("click", function () {
+        /* teaser bubble --------------------------------------- */
+    function hideTeaser() {
+      window.clearTimeout(teaserTimer);
+      teaser.setAttribute("data-visible", "false");
+      window.setTimeout(function () {
+        teaser.hidden = true;
+      }, 300);
+    }
+
+    function dismissTeaser() {
+      hideTeaser();
+      try {
+        window.localStorage.setItem(STORAGE_KEY, "1");
+      } catch (err) {
+        /* storage unavailable — fine, teaser just reappears next visit */
+      }
+    }
+
+        // The teaser message is hardcoded in the HTML and visible by
+    // default — nothing has to run for it to appear. This only
+    // hides it if the visitor already dismissed it on a past visit.
+    function hideTeaserIfAlreadySeen() {
+      teaser.hidden = false;
+      teaser.setAttribute("data-visible", "true");
+    }
+
+    teaserOpenBtn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      dismissTeaser();
+      openPanel();
+    });
+
+    teaserCloseBtn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      dismissTeaser();
+    });
+
+    toggle.addEventListener("click", function (event) {
+      event.stopPropagation();
+      dismissTeaser();
       if (opened) {
         closePanel();
       } else {
@@ -687,7 +732,12 @@
       }
     });
 
-    closeBtn.addEventListener("click", closePanel);
+    closeBtn.addEventListener("click", function (event) {
+      event.stopPropagation();
+      closePanel();
+    });
+
+    hideTeaserIfAlreadySeen();
 
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && opened) {
